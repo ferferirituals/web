@@ -1,0 +1,52 @@
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+import monogram from "figma:asset/d343990565ae30c3c903c043e04c7835c4fdd0b5.png";
+
+export function Newsletter() {
+  return (
+    <section className="py-20 bg-gradient-to-b from-[#F5F1ED] to-white relative overflow-hidden">
+      {/* Decorative elements */}
+      <div className="absolute top-10 left-0 w-80 h-80 bg-[#C9A361]/10 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-10 right-0 w-80 h-80 bg-[#9BA892]/10 rounded-full blur-3xl"></div>
+      
+      {/* Subtle monogram watermark */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.02]">
+        <img src={monogram} alt="" className="w-[500px] h-[500px] object-contain" />
+      </div>
+      
+      <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10">
+        <div className="space-y-8 mb-10">
+          <div className="w-20 h-px bg-[#C9A361] mx-auto"></div>
+          <h2 
+            className="text-4xl lg:text-5xl tracking-tight text-[#3D3128]" 
+            style={{ fontFamily: 'var(--font-serif)' }}
+          >
+            Join our botanical ritual community
+          </h2>
+          <p className="text-lg text-[#8B7F73] max-w-xl mx-auto leading-relaxed">
+            Get exclusive ritual guides, early access to new botanical formulas, and <span className="text-[#C9A361]">10% off</span> your first order.
+          </p>
+          <div className="w-20 h-px bg-[#C9A361] mx-auto"></div>
+        </div>
+
+        {/* Newsletter Form */}
+        <form className="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto mb-6">
+          <Input 
+            type="email"
+            placeholder="Enter your email"
+            className="bg-white/90 backdrop-blur-sm border-[#3D3128]/20 text-[#3D3128] placeholder:text-[#8B7F73]/70 focus-visible:ring-[#C9A361] rounded-full px-7 py-6 text-base shadow-sm"
+          />
+          <Button 
+            className="bg-[#C9A361] text-white hover:bg-[#3D3128] px-10 py-6 rounded-full tracking-wider transition-all duration-500 hover:shadow-xl whitespace-nowrap"
+          >
+            GET 10% OFF
+          </Button>
+        </form>
+
+        <p className="text-xs text-[#8B7F73]">
+          Unsubscribe anytime. We respect your privacy.
+        </p>
+      </div>
+    </section>
+  );
+}
